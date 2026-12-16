@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices |E2|8:30|9:44|oui|
 | 3. Pannes et disponibilité |E2|8:30|9:45|oui|
 | 4. Salaire et pourcentages modifiables |E2|8:30|9:46|oui|
-| 5. Application web (3 pages) |les deux| | |non|
+| 5. Application web (3 pages) |les deux|10:10| |non|
 | Bonus : interventions les plus rentables | | | |non|
 | Bonus : taux de pannes mensuel | | | |non|
 
@@ -54,7 +54,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |9:58|Mikanto4134|retablir_views|recherche probleme d'affichage|
 |10:03|Mikanto4134|retab_regler|resolution probleme|
 |10:12|Mikanto4134|débogage et test|test push|
-|10:58|liste des interventions par jours filtre par date|lites des interventions filtrer par date|
+|10:58|romeo3432|liste des interventions par jours filtre par date|lites des interventions filtrer par date|
 | | | | |
 | | | | |
 
@@ -66,9 +66,14 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Table | Rôle | Colonnes principales |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+|tracteur|information sur les tracteurs|id_tracteur, immatriculation, modele, recette_minimum|
+|chauffeur|information sur les chauffeurs|id_chauffeur, nom, prenom, telephone|
+|client|information sur le client|id_client, nom, telephone|
+|parcelle|information sur la parcelle a faire du client|id_parcelle, id_client, nom, surface_ha|
+|affectation|le chaffeur et son tracteur associe|id_affect, id_chauffeur, id_tracteur, date_affectation|
+|intervention|les demandes pour une parcelle|id_intervention, id_affectation, id_parcelle, date_heure_debut, date_heure_fin, recette, gasoil|
+|panne|informations sur les pannes d'un tracteur sur une periode|id_panne, id_tracteur, date_debut, date_fin|
+|parametre_salaire|parametre pour les salaires des chauffeurs seulon leur recettes journaliere|, id_parametre, taux_haut, taux_bas, date_debut_validite|
 
 ### 3.2 Schéma (MCD ou MLD)
 
