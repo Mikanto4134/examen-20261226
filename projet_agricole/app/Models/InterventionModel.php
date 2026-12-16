@@ -31,4 +31,17 @@ class InterventionModel
 
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
+    public function insert(array $d): void
+    {
+        $this->db->beginTransaction();
+
+            $this->db->prepare('INSERT INTO intervention
+                (id_affectation, id_parcelle, date_heure_debut, date_heure_fin, recette, gasoil)
+                VALUES (?, ?, ?, ?, ?, ?)')
+                ->execute([$id, $d['id_parcelle'], $d['debut'], $d['fin'], $d['recette'], $d['gasoil']]);
+
+            $this->db->commit();
+
+    }
+
 }
