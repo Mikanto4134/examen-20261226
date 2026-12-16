@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+use DomainException;
 use PDO;
 
 /** Accès à la table intervention : tout le SQL des interventions est ici. */
@@ -31,6 +32,7 @@ class InterventionModel
 
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
+    /** Enregistre une intervention ; lève une DomainException si une règle est violée. */
     public function insert(array $d): void
     {
         $jour = substr($d['debut'], 0, 10);
@@ -62,4 +64,27 @@ class InterventionModel
         }
     }
 
+    /** Retrouve ou crée l'affectation chauffeur / tracteur du jour. */
+    private function affectation(int $chauffeur, int $tracteur, string $jour): int
+    {
+        $a = $this->one('SELECT * FROM affectation WHERE date_affectation = ?
+                         AND (id_chauffeur = ? OR id_tracteur = ?)', [$jour, $chauffeur, $tracteur]);
+
+        if (!$a) {
+            $this->db->prepare('INSERT INTO affectation (id_chauffeur, id_tracteur, date_affectation)
+                                VALUES (?, ?, ?)')->execute([$chauffeur, $tracteur, $jour]);
+            return (int) $this->db->lastInsertId();
+        }
+        if ((int) $a['id_chauffeur'] !== $chauffeur || (int) $a['id_tracteur'] !== $tracteur) {
+            throw new DomainException('Ce chauffeur ou ce tracteur est déjà affecté autrement ce jour-là.');
+        }
+        return (int) $a['id_affect'];
+    }
+
+    private function one(string $sql, array $params): array|false
+    {
+        $q = $this->db->prepare($sql);
+        $q->execute($params);
+        return $q->fetch(PDO::FETCH_ASSOC);
+    }
 }
