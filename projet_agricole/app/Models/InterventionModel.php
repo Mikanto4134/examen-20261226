@@ -33,7 +33,22 @@ class InterventionModel
     }
     public function insert(array $d): void
     {
+        $jour = substr($d['debut'], 0, 10);
+
         $this->db->beginTransaction();
+        try {
+            if ($this->one('SELECT 1 FROM panne WHERE id_tracteur = ? AND ? BETWEEN date_debut AND date_fin',
+                           [$d['id_tracteur'], $jour])) {
+                throw new DomainException('Ce tracteur est en panne à cette date.');
+            }
+
+            $id = $this->affectation((int) $d['id_chauffeur'], (int) $d['id_tracteur'], $jour);
+
+            if ($this->one('SELECT 1 FROM intervention WHERE id_affectation = ?
+                            AND date_heure_debut < ? AND date_heure_fin > ?',
+                           [$id, $d['fin'], $d['debut']])) {
+                throw new DomainException('Cet horaire chevauche une autre intervention.');
+            }
 
             $this->db->prepare('INSERT INTO intervention
                 (id_affectation, id_parcelle, date_heure_debut, date_heure_fin, recette, gasoil)
@@ -41,7 +56,10 @@ class InterventionModel
                 ->execute([$id, $d['id_parcelle'], $d['debut'], $d['fin'], $d['recette'], $d['gasoil']]);
 
             $this->db->commit();
-
+        } catch (\Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
 
 }
