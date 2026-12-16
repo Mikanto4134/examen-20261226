@@ -200,7 +200,7 @@ Résultat obtenu (copie du tableau ou capture) :
 +------------+-----------------+-----------+----------+-----------+-----------+
 ```
 
-Difficultés rencontrées :
+Difficultés rencontrées : jes jointures entre les bases
 
 ### Demande 2 – Total du bénéfice par tracteur
 
@@ -227,7 +227,7 @@ Résultat obtenu :
 
 ```
 
-Vérification manuelle d'au moins un total (calcul à la main) :
+Vérification manuelle d'au moins un total (calcul à la main) : pour le tracteur 3456 TAC : (360000-90000)+(300000-72000)+(360000-91000) = 767000
 
 ### Demande 3 – Total du bénéfice par jour
 
