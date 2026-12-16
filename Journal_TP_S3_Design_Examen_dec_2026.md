@@ -31,11 +31,11 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
-| 1. Conception et base de données |E2|8:30| |non|
-| 2. Requêtes SQL : activité et bénéfices | | | |non|
-| 3. Pannes et disponibilité | | | |non|
-| 4. Salaire et pourcentages modifiables | | | |non|
-| 5. Application web (3 pages) | | | |non|
+| 1. Conception et base de données |E2|8:30|9:43|oui|
+| 2. Requêtes SQL : activité et bénéfices |E2|8:30|9:44|oui|
+| 3. Pannes et disponibilité |E2|8:30|9:45|oui|
+| 4. Salaire et pourcentages modifiables |E2|8:30|9:46|oui|
+| 5. Application web (3 pages) |les deux| | |non|
 | Bonus : interventions les plus rentables | | | |non|
 | Bonus : taux de pannes mensuel | | | |non|
 
@@ -43,6 +43,17 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
+|9:00|Mikanto4134|Commit initial|source|
+|9:30|romeo3432|journal_examen_20261226|journal examen|
+|9:38|Mikanto4134|source|source|
+|9:42|Mikanto4134|rebase|source|
+|9:43|romeo3432|réfome|reorganisation tache fait|
+|9:51|Mikanto4134|conception et base de donnee|conception et base de donnee|
+|9:53|Mikanto4134|insertion es donnéee|insertion des données test|
+|9:55|Mikanto4134|requete|requete|
+|9:58|Mikanto4134|retablir_views|recherche probleme d'affichage|
+|10:03|Mikanto4134|retab_regler|resolution probleme|
+|10:12|Mikanto4134|débogage et test|test push|
 | | | | |
 | | | | |
 | | | | |
