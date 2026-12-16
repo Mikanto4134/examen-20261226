@@ -205,12 +205,25 @@ Difficultés rencontrées :
 ### Demande 2 – Total du bénéfice par tracteur
 
 ```sql
-
+SELECT t.immatriculation, COALESCE(SUM(i.recette - i.gasoil), 0) AS benefice
+FROM tracteur t
+LEFT JOIN affectation a  ON a.id_tracteur = t.id_tracteur
+LEFT JOIN intervention i ON i.id_affectation = a.id_affect
+GROUP BY t.id_tracteur
+ORDER BY benefice DESC;
 ```
 
 Résultat obtenu :
 
 ```text
++-----------------+-----------+
+| immatriculation | benefice  |
++-----------------+-----------+
+| 3456 TAC        | 767000.00 |
+| 1234 TAA        | 662000.00 |
+| 2345 TAB        | 386000.00 |
+| 4567 TAD        | 252000.00 |
++-----------------+-----------+
 
 ```
 
