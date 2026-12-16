@@ -1,5 +1,6 @@
 <?php ob_start(); ?>
 <h1>Liste des interventions</h1>
+<h2>test et debugage</h2>
 
 <?php if (empty($interventions)): ?>
 <p>Aucune intervention enregistrée.</p>
