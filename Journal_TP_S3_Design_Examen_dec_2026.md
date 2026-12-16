@@ -10,7 +10,7 @@
 | Champ | Valeur |
 |---|---|
 | Promotion |Design Prom 6|
-| Groupe (numéro ou nom) |Romeo Mikanto|
+| Groupe (numéro ou nom) |Romeo, Mikanto|
 | Lien du dépôt Git |https://github.com/Mikanto4134/examen-20261226|
 | SGBD choisi (MySQL ou PostgreSQL) |Sqlite|
 | Heure de début du TP |08:30|
@@ -57,6 +57,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |10:58|romeo3432|liste des interventions par jours filtre par date|lites des interventions filtrer par date|
 |11:20|Mikanto4134 |formulaire_terminer |construction de page formulaire terminer |
 |11:58|romeo3432|ajouts lien vers liste d'intervention|ajoute d'un lien vers la liste des interventions par jour|
+|14:20|romeo3432||reponse aux etapes : 3. Étape 1 – Conception et base de données|
 
 ---
 
@@ -86,13 +87,13 @@ Coller ici le schéma (image ou texte) :
 ### 3.3 Choix de conception à justifier
 
 - Où est enregistré le couple chauffeur et tracteur pour une journée ?
-  Réponse :
+  Réponse : dans la table affectation
 - Comment est modélisée la panne (période avec date de début et date de fin) ?
-  Réponse :
+  Réponse : pour chaque panne dans une periode donne, ex : si dans la date du '2026-12-03' il n'y a pas de tracteur renvoyer avec le parametre 'WHERE NOT EXISTS', donc le tracteur et en panne
 - Où est stocké le montant de recette minimum par tracteur ?
-  Réponse :
+  Réponse : dans le notre, c'est dans tracteur du nom de "recette_minimum"
 - Où sont stockés les pourcentages de salaire (6 % et 20 %) ?
-  Réponse :
+  Réponse :dans le notre, c'est dans parametre_salaire du nom de "taux_haut" pour les 20% et "taux_bas" pour les "6%"
 
 ### 3.4 Script de création et données de test
 
@@ -100,6 +101,63 @@ Fichiers du dépôt : `sql/` (indiquer les noms)
 
 ```sql
 -- Coller ici les instructions principales (CREATE TABLE)
+CREATE TABLE tracteur (
+    id_tracteur INTEGER PRIMARY KEY AUTOINCREMENT,
+    immatriculation TEXT NOT NULL UNIQUE,
+    modele TEXT,
+    recette_minimum REAL NOT NULL DEFAULT 0 CHECK (recette_minimum >= 0)
+);
+CREATE TABLE chauffeur (
+    id_chauffeur INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prenom TEXT,
+    telephone TEXT
+);
+CREATE TABLE client (
+    id_client INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    telephone TEXT
+);
+
+CREATE TABLE parcelle (
+    id_parcelle INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_client INTEGER NOT NULL REFERENCES client(id_client),
+    nom TEXT NOT NULL,
+    surface_ha REAL NOT NULL CHECK (surface_ha > 0)
+);
+
+CREATE TABLE affectation (
+    id_affect INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_chauffeur INTEGER NOT NULL REFERENCES chauffeur(id_chauffeur),
+    id_tracteur INTEGER NOT NULL REFERENCES tracteur(id_tracteur),
+    date_affectation TEXT NOT NULL,
+    UNIQUE (id_tracteur, date_affectation),
+    UNIQUE (id_chauffeur, date_affectation)
+);
+CREATE TABLE intervention (
+    id_intervention INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_affectation INTEGER NOT NULL REFERENCES affectation(id_affect),
+    id_parcelle INTEGER NOT NULL REFERENCES parcelle(id_parcelle),
+    date_heure_debut TEXT NOT NULL,
+    date_heure_fin TEXT NOT NULL,
+    recette REAL NOT NULL DEFAULT 0 CHECK (recette >= 0),
+    gasoil REAL NOT NULL DEFAULT 0 CHECK (gasoil >= 0),
+    CHECK (date_heure_fin >= date_heure_debut)
+);
+CREATE TABLE panne (
+    id_panne INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER NOT NULL REFERENCES tracteur(id_tracteur),
+    date_debut TEXT NOT NULL,
+    date_fin TEXT NOT NULL,
+    CHECK (date_fin >= date_debut)
+);
+
+CREATE TABLE parametre_salaire (
+    id_parametre INTEGER PRIMARY KEY AUTOINCREMENT,
+    taux_haut REAL NOT NULL CHECK (taux_haut BETWEEN 0 AND 100),
+    taux_bas REAL NOT NULL CHECK (taux_bas BETWEEN 0 AND 100),
+    date_debut_validite TEXT NOT NULL UNIQUE
+);
 ```
 
 Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours couverts.
