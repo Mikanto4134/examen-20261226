@@ -1,6 +1,7 @@
 <?php ob_start(); ?>
 <h1>Liste des interventions</h1>
 <p><a href="formulaire">+ Nouvelle intervention</a> | <a href="salaires">Salaires</a></p>
+<p><a href="liste">liste des interventions</a></p>
 <h2>test et debugage</h2>
 
 <?php if (empty($interventions)): ?>
