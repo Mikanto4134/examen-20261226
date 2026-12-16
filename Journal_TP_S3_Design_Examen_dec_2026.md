@@ -54,7 +54,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |9:58|Mikanto4134|retablir_views|recherche probleme d'affichage|
 |10:03|Mikanto4134|retab_regler|resolution probleme|
 |10:12|Mikanto4134|débogage et test|test push|
-| | | | |
+|10:58|liste des interventions par jours filtre par date|lites des interventions filtrer par date|
 | | | | |
 | | | | |
 
