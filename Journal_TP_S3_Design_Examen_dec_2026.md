@@ -169,13 +169,35 @@ Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours 
 ### Demande 1 – Liste par jour des tracteurs et du chauffeur (hectares, recette, gasoil)
 
 ```sql
-
+SELECT 
+      a.date_affectation AS jour, 
+      t.immatriculation, c.nom || ' ' || c.prenom AS chauffeur,
+      SUM(p.surface_ha) AS hectares, 
+      SUM(i.recette) AS recette, 
+      SUM(i.gasoil) AS gasoil
+FROM affectation a
+JOIN tracteur t     ON t.id_tracteur = a.id_tracteur
+JOIN chauffeur c    ON c.id_chauffeur = a.id_chauffeur
+JOIN intervention i ON i.id_affectation = a.id_affect
+JOIN parcelle p     ON p.id_parcelle = i.id_parcelle
+GROUP BY a.id_affect
+ORDER BY jour, t.immatriculation;
 ```
 
 Résultat obtenu (copie du tableau ou capture) :
 
 ```text
-
++------------+-----------------+-----------+----------+-----------+-----------+
+| jour       | immatriculation | chauffeur | hectares | recette   | gasoil    |
++------------+-----------------+-----------+----------+-----------+-----------+
+| 2026-12-01 | 1234 TAA        |         0 |     4.25 | 510000.00 | 120000.00 |
+| 2026-12-01 | 2345 TAB        |         0 |     1.20 | 144000.00 |  35000.00 |
+| 2026-12-01 | 3456 TAC        |         0 |     3.00 | 360000.00 |  90000.00 |
+| 2026-12-02 | 1234 TAA        |         0 |     3.00 | 360000.00 |  88000.00 |
+| 2026-12-02 | 2345 TAB        |         0 |     2.95 | 354000.00 |  77000.00 |
+| 2026-12-03 | 3456 TAC        |         0 |     5.50 | 660000.00 | 163000.00 |
+| 2026-12-03 | 4567 TAD        |         0 |     2.95 | 324000.00 |  72000.00 |
++------------+-----------------+-----------+----------+-----------+-----------+
 ```
 
 Difficultés rencontrées :
