@@ -232,12 +232,24 @@ Vérification manuelle d'au moins un total (calcul à la main) : pour le tracteu
 ### Demande 3 – Total du bénéfice par jour
 
 ```sql
-
+SELECT 
+    date(date_heure_debut) AS jour, 
+    SUM(recette - gasoil) AS benefice
+FROM intervention
+GROUP BY jour
+ORDER BY jour;
 ```
 
 Résultat obtenu :
 
 ```text
++------------+-----------+
+| jour       | benefice  |
++------------+-----------+
+| 2026-12-01 | 769000.00 |
+| 2026-12-02 | 549000.00 |
+| 2026-12-03 | 749000.00 |
++------------+-----------+
 
 ```
 
