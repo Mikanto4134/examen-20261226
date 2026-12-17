@@ -1,7 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvelle intervention</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p><a href="./">← Interventions</a></p>
 <?php foreach ($erreurs as $e): ?>
-    <p style="color:red"><?= htmlspecialchars($e) ?></p>
+    <p class="erreur"><?= htmlspecialchars($e) ?></p>
 <?php endforeach; ?>
 
 <form action="formulaire" method="POST">
@@ -45,3 +53,5 @@
 
     <button type="submit">Enregistrer</button><br>
 </form>
+</body>
+</html>

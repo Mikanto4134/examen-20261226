@@ -57,6 +57,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |10:58|romeo3432|liste des interventions par jours filtre par date|lites des interventions filtrer par date|
 |11:20|Mikanto4134 |formulaire_terminer |construction de page formulaire terminer |
 |11:58|romeo3432|ajouts lien vers liste d'intervention|ajoute d'un lien vers la liste des interventions par jour|
+|11:56 |Mikanto4134 |page_salaire_terminer |Page du salaire journalier des chauffeurs, avec un formulaire pour modifier les pourcentages |
 
 ---
 

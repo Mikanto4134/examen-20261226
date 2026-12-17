@@ -1,12 +1,20 @@
-<?php ob_start(); ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste des interventions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 <h1>Liste des interventions</h1>
 <p><a href="formulaire">+ Nouvelle intervention</a> | <a href="salaires">Salaires</a></p>
 <p><a href="liste">liste des interventions</a></p>
-<h2>test et debugage</h2>
 
 <?php if (empty($interventions)): ?>
 <p>Aucune intervention enregistrée.</p>
 <?php else: ?>
+<div class="tableau">
 <table>
   <tr>
     <th>#</th>
@@ -37,5 +45,7 @@
   </tr>
   <?php endforeach; ?>
 </table>
+</div>
 <?php endif; ?>
-
+</body>
+</html>

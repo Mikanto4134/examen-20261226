@@ -1,9 +1,19 @@
-<?php ob_start(); ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interventions par jour</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p><a href="./">← Interventions</a></p>
 <h1>Liste des interventions par jours</h1>
 
 <?php if (empty($listeparjour)): ?>
 <p>Aucune intervention enregistrée.</p>
 <?php else: ?>
+<div class="tableau">
 <table>
   <tr>
 
@@ -27,5 +37,7 @@
   </tr>
   <?php endforeach; ?>
 </table>
+</div>
 <?php endif; ?>
-
+</body>
+</html>

@@ -1,8 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salaires</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 <p><a href="./">← Interventions</a></p>
 
 <h1>Salaire journalier des chauffeurs</h1>
-<table border="1" cellpadding="5">
+<div class="tableau">
+<table>
     <tr><th>Jour</th><th>Chauffeur</th><th>Tracteur</th><th>Recette</th><th>Minimum</th><th>Taux</th><th>Salaire (Ar)</th></tr>
     <?php foreach ($salaires as $s): ?>
     <tr>
@@ -16,10 +25,11 @@
     </tr>
     <?php endforeach; ?>
 </table>
+</div>
 
 <h2>Modifier les pourcentages</h2>
 <?php foreach ($erreurs as $e): ?>
-    <p style="color:red"><?= htmlspecialchars($e) ?></p>
+    <p class="erreur"><?= htmlspecialchars($e) ?></p>
 <?php endforeach; ?>
 
 <form action="salaires" method="POST">
@@ -39,3 +49,5 @@
         <?= (float) $h['taux_haut'] ?> % / <?= (float) $h['taux_bas'] ?> %</li>
     <?php endforeach; ?>
 </ul>
+</body>
+</html>
